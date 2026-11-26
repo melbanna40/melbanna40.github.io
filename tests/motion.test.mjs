@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { formatStat, countValue, nextPreviewState } from '../js/motion.js';
+import { formatStat, countValue, nextPreviewState, cycleDeck } from '../js/motion.js';
 
 test('formatStat applies decimals and suffix', () => {
   assert.equal(formatStat(770, { suffix: 'K+' }), '770K+');
@@ -20,4 +20,10 @@ test('toggles preview on tap', () => {
   assert.equal(nextPreviewState(null, 'a'), 'a');
   assert.equal(nextPreviewState('a', 'a'), null);
   assert.equal(nextPreviewState('a', 'b'), 'b');
+});
+
+test('cycleDeck sends the front screen to the back and moves the rest forward', () => {
+  assert.deepEqual(cycleDeck([0, 1, 2, 3]), [3, 0, 1, 2]);
+  assert.deepEqual(cycleDeck([3, 0, 1, 2]), [2, 3, 0, 1]);
+  assert.deepEqual(cycleDeck([0]), [0]);
 });
