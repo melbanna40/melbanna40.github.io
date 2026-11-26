@@ -12,7 +12,8 @@ export function countValue(target, progress) {
   return target * (1 - (1 - t) ** 3);
 }
 
-/** Front screen (position 0) goes to the back; every other screen moves one step forward. */
+/** Front screen (position 0) goes to the back; every other screen moves one step forward.
+ * @param {number[]} positions @returns {number[]} */
 export function cycleDeck(positions) {
   return positions.map(pos => (pos + positions.length - 1) % positions.length);
 }
@@ -100,7 +101,7 @@ function wireDecks(container) {
     const next = cycleDeck(shots.map(img => Number(img.dataset.pos)));
     shots.forEach((img, i) => { img.dataset.pos = String(next[i]); });
     const front = next.indexOf(0);
-    deck.parentElement.querySelector('.deck__count').textContent = `${front + 1} / ${shots.length}`;
+    deck.parentElement.querySelector('.deck__n').textContent = String(front + 1);
   });
 }
 

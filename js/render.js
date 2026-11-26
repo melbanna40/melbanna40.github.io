@@ -25,7 +25,7 @@ function deckHTML(p) {
   const shots = p.shots.map((_, i) => shotImg(p, i, ` data-pos="${i}"`)).join('');
   return `<div class="deck-wrap">
     <button type="button" class="deck" aria-label="Show the next ${escapeHTML(p.name)} screen">${shots}</button>
-    <p class="deck__count" aria-hidden="true">1 / ${p.shots.length}</p>
+    <p class="deck__count" aria-live="polite"><span class="sr-only">Screen </span><span class="deck__n">1</span> / ${p.shots.length}</p>
   </div>`;
 }
 
@@ -62,8 +62,8 @@ export function indexRowHTML(p, n) {
     ? `<button type="button" class="row" data-preview="${shotPath(p.slug, 0)}" aria-expanded="false">${cells}</button>`
     : `<div class="row">${cells}</div>`;
   const links = storeLinks(p);
-  const strip = p.shots ? `<div class="row__shots" hidden>${p.shots.map((_, i) => shotImg(p, i)).join('')}</div>` : '';
-  return `<li>${row}${links ? `<p class="row__links">${links}</p>` : ''}${strip}</li>`;
+  const strip = p.shots ? `<div class="row__shots" tabindex="0" role="region" aria-label="${escapeHTML(p.name)} screenshots" hidden>${p.shots.map((_, i) => shotImg(p, i)).join('')}</div>` : '';
+  return `<li>${row}${strip}${links ? `<p class="row__links">${links}</p>` : ''}</li>`;
 }
 
 /** @param {Project[]} projects @returns {string} */

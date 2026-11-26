@@ -42,7 +42,7 @@ test('index row without screenshots has no img and is not a button', () => {
 test('index row with screenshots is a button previewing the first and hiding a strip of all', () => {
   const html = indexRowHTML({ ...base, tier: 'index' }, 12);
   assert.match(html, /<button type="button" class="row" data-preview="assets\/apps\/x-1\.webp" aria-expanded="false"/);
-  assert.match(html, /<div class="row__shots" hidden>/);
+  assert.match(html, /<div class="row__shots" tabindex="0" role="region" aria-label="X &lt;App&gt; screenshots" hidden>/);
   assert.equal(html.match(/<img [^>]*loading="lazy"/g).length, 2);
 });
 
@@ -61,4 +61,13 @@ test('ticker duplicates names, second copy hidden from AT', () => {
 test('spotlight without screenshots or built copy renders no images and no undefined', () => {
   const html = spotlightHTML({ ...base, shots: undefined, built: undefined }, 0);
   assert.doesNotMatch(html, /<figure|<img|class="deck"|undefined/);
+});
+
+test('deck announces the visible screen politely', () => {
+  assert.match(spotlightHTML(base, 0), /<p class="deck__count" aria-live="polite"><span class="sr-only">Screen <\/span><span class="deck__n">1<\/span> \/ 2<\/p>/);
+});
+
+test('the screenshot strip sits right after its row button, before store links', () => {
+  const html = indexRowHTML({ ...base, tier: 'index', play: 'https://play.google.com/x' }, 6);
+  assert.ok(html.indexOf('row__shots') < html.indexOf('row__links'));
 });

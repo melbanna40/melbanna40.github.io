@@ -224,9 +224,9 @@ h2 {
 .poster img { border-radius: 28px; box-shadow: var(--shadow-poster); }
 
 /* Deck: every screenshot stacked in one grid cell; data-pos (set by js/motion.js) decides who is in front */
-.deck-wrap { display: grid; justify-items: center; gap: 1.1rem; justify-self: center; width: min(100%, 330px); padding-inline: 0 18%; }
-.spot--flip .deck-wrap { padding-inline: 18% 0; }
-.deck { display: grid; width: 100%; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; }
+.deck-wrap { display: grid; justify-items: start; gap: 1.1rem; justify-self: center; width: min(100%, 330px); }
+.spot--flip .deck-wrap { justify-items: end; }
+.deck { display: grid; width: 82%; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; }
 .deck:focus-visible { outline-offset: 8px; }
 .deck img {
   --x: 0%; --r: 0deg; --s: 1;
@@ -244,7 +244,7 @@ h2 {
 .deck img[data-pos='3'] { z-index: 1; --x: 30%; --r: 15deg; --s: .82; opacity: .8; }
 .deck img:not([data-pos='0'], [data-pos='1'], [data-pos='2'], [data-pos='3']) { opacity: 0; }
 .spot--flip .deck img { transform: translateX(calc(var(--x) * -1)) rotate(calc(var(--r) * -1)) scale(var(--s)); }
-.deck__count { margin: 0; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.deck__count { width: 82%; text-align: center; margin: 0; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 
 /* More work */
 .more { padding-block: 0 clamp(4rem, 8vw, 7rem); }
@@ -342,14 +342,17 @@ button.row[aria-expanded='true'] .row__name { color: var(--accent); transform: t
 }
 
 @media (hover: hover) {
-  .deck:hover img[data-pos='1'] { --x: 20%; --r: 7deg; }
-  .deck:hover img[data-pos='2'] { --x: 36%; --r: 13deg; }
-  .deck:hover img[data-pos='3'] { --x: 50%; --r: 19deg; }
   .btn:hover, .store:hover { transform: translateY(-2px); background-color: rgb(127 216 176 / 0.1); }
   .btn--primary:hover { background: #9be4c3; }
   .row__links .store:hover { transform: none; background: none; }
   button.row:hover .row__name { color: var(--accent); transform: translateX(6px); }
   .contact__links a:hover { color: var(--text); }
+}
+
+@media (hover: hover) and (min-width: 1200px) {
+  .deck:hover img[data-pos='1'] { --x: 20%; --r: 7deg; }
+  .deck:hover img[data-pos='2'] { --x: 36%; --r: 13deg; }
+  .deck:hover img[data-pos='3'] { --x: 50%; --r: 19deg; }
 }
 
 /* Layout breakpoints */
