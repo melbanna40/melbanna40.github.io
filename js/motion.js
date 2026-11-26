@@ -47,18 +47,16 @@ function observeReveals(root) {
   root.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 
-function setRowShotsHidden(button, hidden) {
-  button.parentElement.querySelector('.row__shots').hidden = hidden;
-}
+const rowShots = button => button.parentElement.querySelector('.row__shots');
 
 function openRow(button) {
   button.setAttribute('aria-expanded', 'true');
-  setRowShotsHidden(button, false);
+  rowShots(button).hidden = false;
 }
 
 function closeRow(button) {
   button.setAttribute('aria-expanded', 'false');
-  setRowShotsHidden(button, true);
+  rowShots(button).hidden = true;
 }
 
 function wireHoverPreview(list, preview) {
