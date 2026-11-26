@@ -7,7 +7,7 @@ export function escapeHTML(s) {
   return String(s).replace(/[&<>"']/g, c => ESCAPES[c]);
 }
 
-const imagePath = slug => escapeHTML(`assets/apps/${slug}.webp`);
+const shotPath = (slug, i) => escapeHTML(`assets/apps/${slug}-${i + 1}.webp`);
 const metaLine = parts => parts.filter(Boolean).map(escapeHTML).join(' · ');
 
 function storeLinks(p) {
@@ -16,9 +16,22 @@ function storeLinks(p) {
   return [p.appStore && link(p.appStore, 'App Store'), p.play && link(p.play, 'Google Play')].filter(Boolean).join('');
 }
 
-function posterHTML(p) {
-  const [width, height] = p.image;
-  return `<figure class="poster"><img src="${imagePath(p.slug)}" alt="${escapeHTML(p.name)} app screens" width="${width}" height="${height}" loading="lazy" decoding="async"></figure>`;
+function shotImg(p, i, extraAttrs = '') {
+  const [width, height] = p.shots[i];
+  return `<img src="${shotPath(p.slug, i)}" alt="${escapeHTML(p.name)} screen ${i + 1} of ${p.shots.length}" width="${width}" height="${height}" loading="lazy" decoding="async"${extraAttrs}>`;
+}
+
+function deckHTML(p) {
+  const shots = p.shots.map((_, i) => shotImg(p, i, ` data-pos="${i}"`)).join('');
+  return `<div class="deck-wrap">
+    <button type="button" class="deck" aria-label="Show the next ${escapeHTML(p.name)} screen">${shots}</button>
+    <p class="deck__count" aria-hidden="true">1 / ${p.shots.length}</p>
+  </div>`;
+}
+
+function screensHTML(p) {
+  if (!p.shots?.length) return '';
+  return p.shots.length === 1 ? `<figure class="poster">${shotImg(p, 0)}</figure>` : deckHTML(p);
 }
 
 /** @param {Project} p @param {number} index @returns {string} */
@@ -34,7 +47,7 @@ export function spotlightHTML(p, index) {
     <ul class="chips">${p.stack.map(s => `<li>${escapeHTML(s)}</li>`).join('')}</ul>
     <p class="stores">${storeLinks(p)}</p>
   </div>
-  ${p.image ? posterHTML(p) : ''}
+  ${screensHTML(p)}
 </article>`;
 }
 
@@ -45,11 +58,12 @@ export function indexRowHTML(p, n) {
     <span class="row__name">${escapeHTML(p.name)}${status}</span>
     <span class="row__desc">${escapeHTML(p.tagline)}<small>${escapeHTML(p.stack.join(' · '))}</small></span>
     <span class="row__meta">${metaLine([p.org, p.years, p.metric])}</span>`;
-  const row = p.image
-    ? `<button type="button" class="row" data-preview="${imagePath(p.slug)}" aria-expanded="false">${cells}</button>`
+  const row = p.shots
+    ? `<button type="button" class="row" data-preview="${shotPath(p.slug, 0)}" aria-expanded="false">${cells}</button>`
     : `<div class="row">${cells}</div>`;
   const links = storeLinks(p);
-  return `<li>${row}${links ? `<p class="row__links">${links}</p>` : ''}</li>`;
+  const strip = p.shots ? `<div class="row__shots" hidden>${p.shots.map((_, i) => shotImg(p, i)).join('')}</div>` : '';
+  return `<li>${row}${links ? `<p class="row__links">${links}</p>` : ''}${strip}</li>`;
 }
 
 /** @param {Project[]} projects @returns {string} */

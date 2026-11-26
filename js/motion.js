@@ -12,6 +12,11 @@ export function countValue(target, progress) {
   return target * (1 - (1 - t) ** 3);
 }
 
+/** Front screen (position 0) goes to the back; every other screen moves one step forward. */
+export function cycleDeck(positions) {
+  return positions.map(pos => (pos + positions.length - 1) % positions.length);
+}
+
 /** Tapping the open row closes it; tapping another row switches to it. */
 export function nextPreviewState(current, clicked) {
   return current === clicked ? null : clicked;
@@ -42,25 +47,18 @@ function observeReveals(root) {
   root.querySelectorAll('.reveal').forEach(el => io.observe(el));
 }
 
+function setRowShotsHidden(button, hidden) {
+  button.parentElement.querySelector('.row__shots').hidden = hidden;
+}
+
 function openRow(button) {
   button.setAttribute('aria-expanded', 'true');
-  const shot = button.parentElement.querySelector('.row__shot');
-  if (shot) {
-    shot.hidden = false;
-    return;
-  }
-  button.after(Object.assign(document.createElement('img'), {
-    className: 'row__shot',
-    src: button.dataset.preview,
-    alt: `${button.querySelector('.row__name').firstChild.textContent} app screens`,
-    width: 720,
-    height: 1280,
-  }));
+  setRowShotsHidden(button, false);
 }
 
 function closeRow(button) {
   button.setAttribute('aria-expanded', 'false');
-  button.parentElement.querySelector('.row__shot').hidden = true;
+  setRowShotsHidden(button, true);
 }
 
 function wireHoverPreview(list, preview) {
@@ -96,11 +94,24 @@ function wireTapToggle(list) {
   });
 }
 
+function wireDecks(container) {
+  container.addEventListener('click', event => {
+    const deck = event.target.closest('.deck');
+    if (!deck) return;
+    const shots = [...deck.querySelectorAll('img')];
+    const next = cycleDeck(shots.map(img => Number(img.dataset.pos)));
+    shots.forEach((img, i) => { img.dataset.pos = String(next[i]); });
+    const front = next.indexOf(0);
+    deck.parentElement.querySelector('.deck__count').textContent = `${front + 1} / ${shots.length}`;
+  });
+}
+
 /** @param {Document} root */
 export function initMotion(root) {
   const list = root.getElementById('index-list');
   wireHoverPreview(list, root.getElementById('preview'));
   wireTapToggle(list);
+  wireDecks(root.getElementById('spotlights'));
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // The class gates the CSS that hides reveal targets, so if any script fails the content stays visible.
   root.documentElement.classList.add('motion');

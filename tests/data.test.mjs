@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { PROJECTS } from '../js/data.js';
 
 test('flagships are the five chosen apps in order', () => {
@@ -27,10 +27,24 @@ test('store links are https store URLs', () => {
   }
 });
 
-test('every project with an image has its webp on disk', () => {
-  for (const p of PROJECTS.filter(p => p.image)) assert.ok(existsSync(`assets/apps/${p.slug}.webp`), p.slug);
+test('every shot of every project has its webp on disk', () => {
+  for (const p of PROJECTS.filter(p => p.shots)) {
+    p.shots.forEach((_, i) => assert.ok(existsSync(`assets/apps/${p.slug}-${i + 1}.webp`), `${p.slug}-${i + 1}`));
+  }
 });
 
-test('every flagship has an image and built copy', () => {
-  for (const p of PROJECTS.filter(p => p.tier === 'flagship')) assert.ok(p.image && p.built, p.slug);
+test('shots are positive integer [width, height] pairs and slugs are URL-safe', () => {
+  for (const p of PROJECTS) {
+    assert.match(p.slug, /^[a-z0-9-]+$/);
+    for (const size of p.shots ?? []) assert.ok(size.length === 2 && size.every(n => Number.isInteger(n) && n > 0), p.slug);
+  }
+});
+
+test('every flagship has screenshots and built copy', () => {
+  for (const p of PROJECTS.filter(p => p.tier === 'flagship')) assert.ok(p.shots?.length && p.built, p.slug);
+});
+
+test('the live-apps tile matches the data', () => {
+  const live = PROJECTS.filter(p => p.play || p.appStore).length;
+  assert.match(readFileSync('index.html', 'utf8'), new RegExp(`data-count="${live}">${live}<`));
 });
