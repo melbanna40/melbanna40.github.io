@@ -1,9 +1,9 @@
 // The single source of truth for every project on the page. Add a project = add one entry.
-// `image` is the pixel size of assets/apps/<slug>.webp (from tools/build-assets.sh).
+// `shots` lists the pixel size of each assets/apps/<slug>-N.webp, in display order (from tools/build-assets.sh).
 
 export const PROJECTS = [
   {
-    slug: 'huffaz-al-mutoon', tier: 'flagship', hero: true, image: [720, 1280],
+    slug: 'huffaz-al-mutoon', tier: 'flagship', hero: true, shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Huffaz Al-Mutoon',
     tagline: 'Learn and memorise classical Islamic texts with explanations, quizzes and study plans.',
     built: 'Developed and shipped audio streaming, offline caching and cross-device progress sync with conflict resolution; fixed audio-sync, data-loss and RTL bugs.',
@@ -14,7 +14,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/%D8%AD%D9%81%D8%A7%D8%B8-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%86/id1582827587',
   },
   {
-    slug: 'jawahr', tier: 'flagship', hero: true, image: [720, 1280],
+    slug: 'jawahr', tier: 'flagship', hero: true, shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Jawahr',
     tagline: 'Saudi domestic-workforce booking app for household workers and home services.',
     built: 'Built core features: booking flows, location-based services, payment integrations and analytics tracking.',
@@ -25,7 +25,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/jawahr-domestic-workforce/id1518043064',
   },
   {
-    slug: 'huffaz-al-quran', tier: 'flagship', image: [720, 1280],
+    slug: 'huffaz-al-quran', tier: 'flagship', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Huffaz Al-Quran',
     tagline: 'Quran memorisation with audio recitations, progress tracking and personal plans.',
     built: 'Developed and shipped features across audio playback, offline caching and progress sync for a Quran memorisation app.',
@@ -36,7 +36,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/%D8%AD%D9%81%D8%A7%D8%B8-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86/id6477892177',
   },
   {
-    slug: 'xeer', tier: 'flagship', hero: true, image: [720, 1559],
+    slug: 'xeer', tier: 'flagship', hero: true, shots: [[720,1559],[720,1559],[720,1559],[720,1559]],
     name: 'Xeer',
     tagline: 'Islamic personal finance: live gold and silver prices, currency conversion and debt payoff plans.',
     built: 'Maintain the Flutter app and the Node.js (Hapi, MongoDB) API; built App Store and Google Play subscriptions end to end and one-command Fastlane releases.',
@@ -46,7 +46,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/xeer-digital-financial-twin/id6740770481',
   },
   {
-    slug: 'copa', tier: 'flagship', image: [720, 1565],
+    slug: 'copa', tier: 'flagship', shots: [[720,1565],[720,1565],[720,1565],[720,1565]],
     name: 'COPA Stadium',
     tagline: 'Book football and padel pitches and organise team matches in Buraidah, Saudi Arabia.',
     built: 'Built the booking app for COPA Stadium in Buraidah as a freelancer and shipped it to both stores.',
@@ -58,7 +58,7 @@ export const PROJECTS = [
   },
 
   {
-    slug: 'gg-trivia', tier: 'index', image: [720, 1559],
+    slug: 'gg-trivia', tier: 'index', shots: [[720,1559],[720,1559],[720,1559],[720,1559]],
     name: 'GG Trivia', tagline: 'Saudi team trivia party game with image, video and audio questions.',
     org: 'Neotrick', years: '2025', metric: '1K+ downloads',
     stack: ['Flutter', 'BLoC', 'auto_route', 'Moyasar payments'],
@@ -66,7 +66,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/%D8%AC%D9%8A-%D8%AC%D9%8A/id6756551289',
   },
   {
-    slug: 'amn', tier: 'index', image: [720, 1561],
+    slug: 'amn', tier: 'index', shots: [[720,1561],[720,1561],[720,1561],[720,1561]],
     name: 'AMN', tagline: 'Legal-office management: lawsuits, sessions, bookings, real-time chat and subscriptions.',
     org: 'Neotrick', years: '2025 – 2026', metric: '1K+ downloads',
     stack: ['Flutter', 'BLoC', 'Real-time chat', 'Flavors'],
@@ -74,14 +74,14 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/sa/app/%D8%A2%D9%85%D9%86-amn/id6746725542',
   },
   {
-    slug: 'elherafyeen', tier: 'index', image: [720, 1466],
+    slug: 'elherafyeen', tier: 'index', shots: [[720,1466],[720,1466],[720,1466],[720,1440]],
     name: 'Elherafyeen', tagline: 'Marketplace for craftsmen, transport and heavy-equipment services.',
     org: 'Client: Elherafyeen Eid Elkady', metric: '10K+ downloads',
     stack: ['Flutter'],
     play: 'https://play.google.com/store/apps/details?id=com.elherafyeen.elherafyeen',
   },
   {
-    slug: 'happy-land', tier: 'index', image: [720, 1280],
+    slug: 'happy-land', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Happy Land', tagline: 'Preschool app for children and their parents.',
     org: 'GateTechs', metric: '5K+ downloads',
     stack: ['Flutter'],
@@ -89,7 +89,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/happy-land/id6464602421',
   },
   {
-    slug: 'dr-mostafa-aboussaad', tier: 'index', image: [720, 1280],
+    slug: 'dr-mostafa-aboussaad', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Dr. Mostafa Aboussaad', tagline: 'Book online video and audio consultations with psychological and educational consultants.',
     metric: '5K+ downloads',
     stack: ['Flutter', 'Video calls'],
@@ -97,7 +97,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/dr-mostafa-aboussaad/id1629220206',
   },
   {
-    slug: '2-pay-me', tier: 'index', image: [720, 1559],
+    slug: '2-pay-me', tier: 'index', shots: [[720,1559],[720,1559],[720,1559],[720,1559]],
     name: '2 PAY ME', tagline: 'Billing and collections: scheduled invoices, payment reminders and reports.',
     org: 'GateTechs', metric: '1K+ downloads',
     stack: ['Flutter'],
@@ -105,7 +105,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/2-pay-me/id6448679192',
   },
   {
-    slug: 'burger-nook', tier: 'index', image: [720, 1280],
+    slug: 'burger-nook', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Burger Nook', tagline: 'Food ordering for a restaurant chain in Saudi Arabia.',
     org: 'SITKSA', metric: '1K+ downloads',
     stack: ['Flutter'],
@@ -113,7 +113,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/%D8%B2%D8%A7%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%B1%D8%AC%D8%B1/id1531327709',
   },
   {
-    slug: 'alsaif-express', tier: 'index', image: [720, 1280],
+    slug: 'alsaif-express', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Alsaif Express', tagline: 'Shipping client app: track shipments and manage deliveries.',
     org: 'SITKSA', metric: '1K+ downloads',
     stack: ['Flutter'],
@@ -121,7 +121,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/sa/app/alsaif-express-%D8%A7%D9%84%D8%B3%D9%8A%D9%81-%D8%A7%D9%83%D8%B3%D8%A8%D8%B1%D9%8A%D8%B3/id1638613223',
   },
   {
-    slug: 'brigge', tier: 'index', image: [720, 1565],
+    slug: 'brigge', tier: 'index', shots: [[720,1565],[720,1565],[720,1565],[720,1565]],
     name: 'Brigge', tagline: 'Multi-brand e-commerce with delivery.',
     org: 'GateTechs', metric: '100+ downloads',
     stack: ['Flutter'],
@@ -129,7 +129,7 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/brigge/id6450512325',
   },
   {
-    slug: 'darb-almuslim', tier: 'index', image: [720, 1565],
+    slug: 'darb-almuslim', tier: 'index', shots: [[720,1565],[720,1565],[720,1565],[720,1565]],
     name: 'Darb AlMuslim', tagline: 'Islamic lifestyle app: Quran reader with reciters, azkar and duas.',
     org: 'GateTechs', metric: '100+ downloads',
     stack: ['Flutter', 'Audio'],
@@ -137,14 +137,14 @@ export const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/darb-almuslim-%D8%AF%D8%B1%D8%A8-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85/id6479694960',
   },
   {
-    slug: 'nutrition-hub', tier: 'index', image: [720, 1280],
+    slug: 'nutrition-hub', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'Nutrition Hub', tagline: 'Weight-loss recipes, a calorie calculator and progress tracking.',
     org: 'Freelance',
     stack: ['Flutter'],
     appStore: 'https://apps.apple.com/us/app/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9-nutrition-hub/id6475817915',
   },
   {
-    slug: 'alhamraa-fishes', tier: 'index', image: [720, 1280],
+    slug: 'alhamraa-fishes', tier: 'index', shots: [[720,1280],[720,1280],[720,1280],[720,1280]],
     name: 'AlHamraa Fishes', tagline: 'Ordering app for a seafood restaurant in Medina, Saudi Arabia.',
     org: 'SITKSA',
     stack: ['Flutter'],
