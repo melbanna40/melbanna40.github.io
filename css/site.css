@@ -197,7 +197,7 @@ h2 {
 .tile__stack { color: var(--text); }
 
 /* Flagship spotlights */
-.work { padding-block: 0 clamp(4rem, 9vw, 8rem); }
+.work { padding-block: 0 clamp(4rem, 9vw, 8rem); overflow-x: clip; }
 .spots { display: grid; gap: clamp(4rem, 9vw, 7rem); }
 .spot {
   display: grid;
@@ -224,7 +224,8 @@ h2 {
 .poster img { border-radius: 28px; box-shadow: var(--shadow-poster); }
 
 /* Deck: every screenshot stacked in one grid cell; data-pos (set by js/motion.js) decides who is in front */
-.deck-wrap { display: grid; justify-items: center; gap: 1.1rem; justify-self: center; width: min(100%, 270px); }
+.deck-wrap { display: grid; justify-items: center; gap: 1.1rem; justify-self: center; width: min(100%, 330px); padding-inline: 0 18%; }
+.spot--flip .deck-wrap { padding-inline: 18% 0; }
 .deck { display: grid; width: 100%; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; }
 .deck:focus-visible { outline-offset: 8px; }
 .deck img {
@@ -352,6 +353,11 @@ button.row[aria-expanded='true'] .row__name { color: var(--accent); transform: t
 }
 
 /* Layout breakpoints */
+@media (max-width: 1199px) {
+  .deck img[data-pos='1'] { --x: 7%; --r: 3deg; }
+  .deck img[data-pos='2'] { --x: 13%; --r: 6deg; }
+  .deck img[data-pos='3'] { --x: 18%; --r: 9deg; }
+}
 @media (max-width: 1023px), not all and (hover: hover) {
   .more__grid { grid-template-columns: minmax(0, 1fr); }
   .preview { display: none; }
@@ -365,10 +371,8 @@ button.row[aria-expanded='true'] .row__name { color: var(--accent); transform: t
   .tile--wide, .tile--now { grid-column: span 2; }
   .spot { grid-template-columns: minmax(0, 1fr); }
   .spot--flip .spot__text { order: 0; }
-  .poster, .deck-wrap { width: min(100%, 240px); }
-  .deck img[data-pos='1'] { --x: 8%; }
-  .deck img[data-pos='2'] { --x: 14%; }
-  .deck img[data-pos='3'] { --x: 19%; }
+  .poster { width: min(100%, 240px); }
+  .deck-wrap { width: min(100%, 290px); }
 }
 @media (max-width: 719px) {
   .row { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: .25rem; }
