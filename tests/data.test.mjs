@@ -48,3 +48,8 @@ test('the live-apps tile matches the data', () => {
   const live = PROJECTS.filter(p => p.play || p.appStore).length;
   assert.match(readFileSync('index.html', 'utf8'), new RegExp(`data-count="${live}">${live}<`));
 });
+
+test('apps without a store listing show their emulator-captured screens', () => {
+  const captured = ['roquia', 'king-khalid-foundation-survey', 'badr-al-tamam-academy', 'quesna-hub', 'tayara', 'manqol', 'tuyingo-driver'];
+  for (const slug of captured) assert.ok(PROJECTS.find(p => p.slug === slug).shots?.length, slug);
+});
