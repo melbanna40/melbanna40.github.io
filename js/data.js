@@ -152,19 +152,19 @@ export const PROJECTS = [
   },
 
   {
-    slug: 'roquia', tier: 'index', status: 'In development',
+    slug: 'roquia', tier: 'index', shots: [[720,1600],[720,1600],[720,1600],[720,1600]], status: 'In development',
     name: 'Roquia', tagline: 'Arabic-first Islamic wellness platform with consultations over chat and calls.',
     org: 'Independent', years: '2026',
     stack: ['Flutter', 'Go', 'PostgreSQL', 'Next.js', 'Agora'],
   },
   {
-    slug: 'king-khalid-foundation-survey', tier: 'index',
+    slug: 'king-khalid-foundation-survey', tier: 'index', shots: [[720,1600],[720,1600],[720,1600]],
     name: 'King Khalid Foundation Survey', tagline: 'Data-collection and evaluation surveys for non-profit organisations.',
     org: 'Neotrick', years: '2025',
     stack: ['Flutter', 'BLoC', 'auto_route', 'Flavors'],
   },
   {
-    slug: 'badr-al-tamam-academy', tier: 'index',
+    slug: 'badr-al-tamam-academy', tier: 'index', shots: [[720,1600],[720,1600],[720,1600]],
     name: 'Dr. Badr Al-Tamam Academy', tagline: 'E-learning for doctors preparing for family-medicine exams.',
     org: 'Neotrick', years: '2024 – 2025',
     stack: ['Flutter', 'In-app purchases', 'FCM'],
@@ -183,22 +183,22 @@ export const PROJECTS = [
   },
 
   {
-    slug: 'quesna-hub', tier: 'index',
+    slug: 'quesna-hub', tier: 'index', shots: [[720,1600],[720,1600],[720,1600],[720,1600]],
     name: 'Quesna Hub', tagline: 'City super-app for Quesna, Egypt (multi-role).',
     stack: ['Flutter', 'BLoC', 'auto_route', 'Retrofit', 'flutter_map', 'FCM'],
   },
   {
-    slug: 'tayara', tier: 'index',
+    slug: 'tayara', tier: 'index', shots: [[720,1600],[720,1600],[720,1600]],
     name: 'Tayara', tagline: 'Delivery platform: customer, driver and market apps.',
     stack: ['Flutter', 'GetX', 'Google Maps', 'Firestore'],
   },
   {
-    slug: 'manqol', tier: 'index',
+    slug: 'manqol', tier: 'index', shots: [[720,1600],[720,1600]],
     name: 'manQol', tagline: 'Arabic-first moving marketplace for customers and drivers.',
     stack: ['Flutter', 'BLoC', 'Google Maps', 'Liquid-glass UI'],
   },
   {
-    slug: 'tuyingo-driver', tier: 'index',
+    slug: 'tuyingo-driver', tier: 'index', shots: [[720,1600]],
     name: 'Tuyingo Driver', tagline: 'Delivery driver app.',
     stack: ['Flutter', 'scoped_model', 'QR scanning', 'FCM'],
   },
